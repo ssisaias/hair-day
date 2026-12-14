@@ -1,16 +1,16 @@
 import { Outlet } from "react-router";
-import Header from "../core-components/header";
+import Sidebar from "../core-components/sidebar";
 import MainContent from "../core-components/main-content";
-import Footer from "../core-components/footer";
+import Logo from "../assets/images/logo.svg?react";
 
 export default function LayoutMain() {
   return (
     <>
-      <Header />
+      <Logo className="max-w-54" />
+      <Sidebar />
       <MainContent>
         <Outlet />
       </MainContent>
-      <Footer />
     </>
   );
 }
