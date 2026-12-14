@@ -1,7 +1,6 @@
 import Text from "../components/text";
 import TrashIcon from "../assets/icons/Trash.svg?react";
 import Icon from "../components/icon";
-import Badge from "../components/badge";
 import Button from "../components/button";
 import ButtonIcon from "../components/button-icon";
 import InputText from "../components/input-text";
@@ -23,15 +22,6 @@ export default function PageComponent() {
           <h1>Hello World</h1>
         </Text>
         <Icon svg={TrashIcon} className="fill-green-base" />
-        <div className="flex gap-2">
-          <Badge variant="primary" size="sm">
-            Primary
-          </Badge>
-          <Badge variant="secondary" size="sm">
-            Secondary
-          </Badge>
-          <Badge loading>loading</Badge>
-        </div>
         <div className="flex gap-2">
           <Button>Text Button</Button>
           <Button handling>Text Button</Button>

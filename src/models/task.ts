@@ -1,15 +1,7 @@
-export const TaskLocalStorageKey = "tasks";
+export const TaskLocalStorageKey = "schedules";
 
-export const TaskState = {
-  CREATING: "CREATING",
-  CREATED: "CREATED",
-} as const;
-
-export type TaskState = (typeof TaskState)[keyof typeof TaskState];
-
-export interface Task {
+export interface Schedule {
   id: string;
-  title: string;
-  completed: boolean;
-  state?: TaskState;
+  datetime: string;
+  customerName: string;
 }
