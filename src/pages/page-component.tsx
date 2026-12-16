@@ -8,6 +8,7 @@ import Card from "../components/card";
 import Container from "../components/container";
 import Skeleton from "../components/skeleton";
 import UserSquareIcon from "../assets/icons/UserSquare.svg?react";
+import TimeSelect from "../components/time-select";
 
 export default function PageComponent() {
   return (
@@ -32,10 +33,8 @@ export default function PageComponent() {
         </div>
         <div className="flex gap-2">
           <ButtonIcon variant="primary" size="sm" icon={TrashIcon} />
-          <ButtonIcon variant="secondary" size="sm" icon={TrashIcon} />
-          <ButtonIcon variant="tertiary" size="sm" icon={TrashIcon} />
-          <ButtonIcon variant="tertiary" size="sm" icon={TrashIcon} loading />
-          <ButtonIcon variant="tertiary" size="sm" icon={TrashIcon} handling />
+          <ButtonIcon variant="primary" size="sm" icon={TrashIcon} loading />
+          <ButtonIcon variant="primary" size="sm" icon={TrashIcon} handling />
         </div>
         <div className="flex flex-col gap-2 max-w-sm">
           <InputText size="md" icon={UserSquareIcon} />
@@ -45,6 +44,11 @@ export default function PageComponent() {
             placeholder="Nome"
           />
           <InputText size="md" disabled placeholder="Disabled" />
+        </div>
+        <div className="flex gap-2 items-center">
+          <TimeSelect>09:00</TimeSelect>
+          <TimeSelect selected>09:00</TimeSelect>
+          <TimeSelect disabled>09:00</TimeSelect>
         </div>
         <div className="flex gap-2">
           <Card size="md">

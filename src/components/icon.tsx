@@ -7,9 +7,13 @@ export const iconVariants = cva("", {
       false: "",
       true: "animate-spin",
     },
+    variant: {
+      primary: "fill-yellow-base group-hover:fill-gray-900",
+    },
   },
   defaultVariants: {
     animate: false,
+    variant: "primary",
   },
 });
 
