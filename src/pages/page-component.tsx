@@ -7,6 +7,7 @@ import InputText from "../components/input-text";
 import Card from "../components/card";
 import Container from "../components/container";
 import Skeleton from "../components/skeleton";
+import UserSquareIcon from "../assets/icons/UserSquare.svg?react";
 
 export default function PageComponent() {
   return (
@@ -36,9 +37,14 @@ export default function PageComponent() {
           <ButtonIcon variant="tertiary" size="sm" icon={TrashIcon} loading />
           <ButtonIcon variant="tertiary" size="sm" icon={TrashIcon} handling />
         </div>
-        <div className="flex gap-2">
-          <InputText size="md" />
-          <InputText size="md" disabled />
+        <div className="flex flex-col gap-2 max-w-sm">
+          <InputText size="md" icon={UserSquareIcon} />
+          <InputText
+            size="md"
+            icon={UserSquareIcon}
+            placeholder="Nome"
+          />
+          <InputText size="md" disabled placeholder="Disabled" />
         </div>
         <div className="flex gap-2">
           <Card size="md">
