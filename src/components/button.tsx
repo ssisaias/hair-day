@@ -9,7 +9,8 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-gray-200 hover:bg-pink-light",
+        primary:
+          "bg-yellow-base border-2 border-yellow-base hover:border-yellow-light",
       },
       size: {
         md: "h-14 py-4 px-5",
@@ -48,7 +49,7 @@ export const buttonIconVariants = cva("transition", {
 export const buttonTextVariants = cva("", {
   variants: {
     variant: {
-      primary: "text-gray-400",
+      primary: "text-gray-900",
     },
   },
   defaultVariants: {

@@ -25,6 +25,9 @@ export default function PageComponent() {
         <div className="flex gap-2">
           <Button>Text Button</Button>
           <Button handling>Text Button</Button>
+          <Button variant="primary" disabled>
+            Text Button
+          </Button>
         </div>
         <div className="flex gap-2">
           <ButtonIcon variant="primary" size="sm" icon={TrashIcon} />
