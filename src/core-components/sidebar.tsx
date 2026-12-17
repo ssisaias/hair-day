@@ -7,6 +7,12 @@ import TimeSelect from "../components/time-select";
 import Calendar from "../components/calendar";
 import Button from "../components/button";
 import useSchedules from "../hooks/use-schedules";
+import useSchedule from "../hooks/use-schedule";
+import {
+  formatDateDisplay,
+  formatDateKey,
+  formatScheduleDatetime,
+} from "../helpers/datetime";
 import CalendarBlankIcon from "../assets/icons/CalendarBlank.svg?react";
 import CaretDownIcon from "../assets/icons/CaretDown.svg?react";
 import UserSquareIcon from "../assets/icons/UserSquare.svg?react";
@@ -26,20 +32,6 @@ const TIME_PERIODS = [
   },
 ] as const;
 
-function formatDateDisplay(date: Date) {
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const year = date.getFullYear();
-  return `${day}/${month}/${year}`;
-}
-
-function formatDateKey(date: Date) {
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const year = date.getFullYear();
-  return `${year}-${month}-${day}`;
-}
-
 export default function Sidebar() {
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -47,11 +39,15 @@ export default function Sidebar() {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
   const { allSchedulesForDate } = useSchedules();
+  const { newSchedule } = useSchedule();
   const bookedSchedules = allSchedulesForDate(formatDateKey(selectedDate));
 
   const dateFieldRef = useClickAway<HTMLDivElement>(() => {
     setIsCalendarOpen(false);
   });
+
+  const canSchedule =
+    Boolean(selectedTime) && customerName.trim().length > 0;
 
   function isTimeBooked(time: string) {
     return bookedSchedules.some((schedule) => schedule.datetime.includes(time));
@@ -61,6 +57,18 @@ export default function Sidebar() {
     setSelectedDate(date);
     setSelectedTime(null);
     setIsCalendarOpen(false);
+  }
+
+  function handleSchedule() {
+    if (!selectedTime || !customerName.trim()) return;
+    if (isTimeBooked(selectedTime)) return;
+
+    newSchedule(
+      formatScheduleDatetime(selectedDate, selectedTime),
+      customerName,
+    );
+    setSelectedTime(null);
+    setCustomerName("");
   }
 
   return (
@@ -93,7 +101,7 @@ export default function Sidebar() {
               />
               <CaretDownIcon
                 className={cx(
-                  "pointer-events-none absolute top-1/2 right-2 size-5 -translate-y-1/2 transition",
+                  "pointer-events-none absolute top-1/2 right-2 size-5 -translate-y-1/2 fill-gray-100 transition",
                   isCalendarOpen && "rotate-180",
                 )}
               />
@@ -144,7 +152,12 @@ export default function Sidebar() {
           />
         </div>
 
-        <Button type="button" className="w-full uppercase">
+        <Button
+          type="button"
+          className="w-full uppercase"
+          disabled={!canSchedule}
+          onClick={handleSchedule}
+        >
           Agendar
         </Button>
       </div>

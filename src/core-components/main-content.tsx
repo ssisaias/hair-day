@@ -7,12 +7,20 @@ import InputText from "../components/input-text";
 import Calendar from "../components/calendar";
 import ButtonIcon from "../components/button-icon";
 import Icon from "../components/icon";
+import useSchedules from "../hooks/use-schedules";
+import useSchedule from "../hooks/use-schedule";
+import {
+  formatDateDisplay,
+  formatDateKey,
+  getTimeFromDatetime,
+} from "../helpers/datetime";
 import CalendarBlankIcon from "../assets/icons/CalendarBlank.svg?react";
 import CaretDownIcon from "../assets/icons/CaretDown.svg?react";
 import SunHorizonIcon from "../assets/icons/SunHorizon.svg?react";
 import CloudSunIcon from "../assets/icons/CloudSun.svg?react";
 import MoonStarsIcon from "../assets/icons/MoonStars.svg?react";
 import TrashIcon from "../assets/icons/Trash.svg?react";
+import type { Schedule } from "../models/task";
 
 const AGENDA_PERIODS = [
   {
@@ -35,22 +43,6 @@ const AGENDA_PERIODS = [
   },
 ] as const;
 
-const DEMO_APPOINTMENTS = [
-  { id: "1", time: "11:00", customerName: "Ryan Dorwart" },
-  { id: "2", time: "13:00", customerName: "Livia Curtis" },
-  { id: "3", time: "14:00", customerName: "Randy Calzoni" },
-  { id: "4", time: "16:00", customerName: "Marley Franci" },
-  { id: "5", time: "17:00", customerName: "Jaylon Korsgaard" },
-  { id: "6", time: "21:00", customerName: "Maria Herwitz" },
-] as const;
-
-function formatDateDisplay(date: Date) {
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const year = date.getFullYear();
-  return `${day}/${month}/${year}`;
-}
-
 interface MainContentProps extends React.ComponentProps<"main"> {
   children?: React.ReactNode;
 }
@@ -62,6 +54,11 @@ export default function MainContent({
 }: MainContentProps) {
   const [selectedDate, setSelectedDate] = useState(() => new Date());
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const { allSchedulesForDate } = useSchedules();
+  const { deleteSchedule, isDeletingSchedule } = useSchedule();
+  const daySchedules = allSchedulesForDate(formatDateKey(selectedDate));
 
   const dateFieldRef = useClickAway<HTMLDivElement>(() => {
     setIsCalendarOpen(false);
@@ -70,6 +67,12 @@ export default function MainContent({
   function handleDateChange(date: Date) {
     setSelectedDate(date);
     setIsCalendarOpen(false);
+  }
+
+  async function handleDelete(schedule: Schedule) {
+    setDeletingId(schedule.id);
+    await deleteSchedule(schedule);
+    setDeletingId(null);
   }
 
   return (
@@ -106,7 +109,7 @@ export default function MainContent({
               />
               <CaretDownIcon
                 className={cx(
-                  "pointer-events-none absolute top-1/2 right-2 size-5 -translate-y-1/2 transition",
+                  "pointer-events-none absolute top-1/2 right-2 size-5 -translate-y-1/2 fill-gray-100 transition",
                   isCalendarOpen && "rotate-180",
                 )}
               />
@@ -123,8 +126,10 @@ export default function MainContent({
 
         <div className="flex flex-col gap-4">
           {AGENDA_PERIODS.map((period) => {
-            const appointments = DEMO_APPOINTMENTS.filter((appointment) =>
-              (period.times as readonly string[]).includes(appointment.time),
+            const appointments = daySchedules.filter((schedule) =>
+              (period.times as readonly string[]).includes(
+                getTimeFromDatetime(schedule.datetime),
+              ),
             );
 
             return (
@@ -146,24 +151,36 @@ export default function MainContent({
                 </div>
 
                 <ul className="flex flex-col gap-3 px-4 py-3">
-                  {appointments.map((appointment) => (
-                    <li
-                      key={appointment.id}
-                      className="flex items-center justify-between gap-3"
-                    >
-                      <Text>
-                        <Text as="span" variant="body-md-bold">
-                          {appointment.time}
-                        </Text>
-                        {` - ${appointment.customerName}`}
+                  {appointments.length === 0 ? (
+                    <li>
+                      <Text className="text-gray-400">
+                        Nenhum agendamento
                       </Text>
-                      <ButtonIcon
-                        type="button"
-                        icon={TrashIcon}
-                        aria-label={`Remover agendamento de ${appointment.customerName}`}
-                      />
                     </li>
-                  ))}
+                  ) : (
+                    appointments.map((appointment) => (
+                      <li
+                        key={appointment.id}
+                        className="flex items-center justify-between gap-3"
+                      >
+                        <Text>
+                          <Text as="span" variant="body-md-bold">
+                            {getTimeFromDatetime(appointment.datetime)}
+                          </Text>
+                          {` - ${appointment.customerName}`}
+                        </Text>
+                        <ButtonIcon
+                          type="button"
+                          icon={TrashIcon}
+                          handling={
+                            isDeletingSchedule && deletingId === appointment.id
+                          }
+                          aria-label={`Remover agendamento de ${appointment.customerName}`}
+                          onClick={() => handleDelete(appointment)}
+                        />
+                      </li>
+                    ))
+                  )}
                 </ul>
               </section>
             );
