@@ -75,7 +75,7 @@ export default function MainContent({
   return (
     <main
       className={cx(
-        "w-full flex-1 rounded-lg bg-gray-700 p-5",
+        "min-h-0 w-full flex-1 overflow-auto bg-gray-800 p-5 md:p-8",
         className,
       )}
       {...props}

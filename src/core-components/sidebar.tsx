@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useClickAway } from "@uidotdev/usehooks";
 import { cx } from "class-variance-authority";
-import Container from "../components/container";
 import Text from "../components/text";
 import InputText from "../components/input-text";
 import TimeSelect from "../components/time-select";
@@ -65,10 +64,7 @@ export default function Sidebar() {
   }
 
   return (
-    <Container
-      as="aside"
-      className="w-full rounded-lg bg-gray-700 p-5 md:max-w-md md:shrink-0"
-    >
+    <aside className="flex w-full flex-1 flex-col p-5 md:p-6">
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <Text as="h2" variant="body-md-bold">
@@ -152,6 +148,6 @@ export default function Sidebar() {
           Agendar
         </Button>
       </div>
-    </Container>
+    </aside>
   );
 }

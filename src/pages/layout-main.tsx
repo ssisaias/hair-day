@@ -5,14 +5,14 @@ import Logo from "../assets/images/logo.svg?react";
 
 export default function LayoutMain() {
   return (
-    <div className="mx-auto flex min-h-screen max-w-6xl flex-col gap-4 px-4 py-6 md:gap-6">
-      <Logo className="max-w-54" />
-      <div className="flex flex-col items-stretch gap-4 md:flex-row md:items-start md:gap-6">
+    <div className="flex min-h-screen flex-col md:flex-row">
+      <div className="flex w-full flex-col bg-gray-700 md:w-[min(100%,26rem)] md:shrink-0">
+        <Logo className="w-[8.6875rem] shrink-0" />
         <Sidebar />
-        <MainContent>
-          <Outlet />
-        </MainContent>
       </div>
+      <MainContent>
+        <Outlet />
+      </MainContent>
     </div>
   );
 }
