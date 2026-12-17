@@ -94,7 +94,6 @@ export default function Sidebar() {
                 readOnly
                 value={formatDateDisplay(selectedDate)}
                 onClick={() => setIsCalendarOpen((open) => !open)}
-                onFocus={() => setIsCalendarOpen(true)}
                 className="cursor-pointer pr-9"
                 aria-expanded={isCalendarOpen}
                 aria-haspopup="dialog"

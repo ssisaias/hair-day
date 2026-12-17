@@ -94,15 +94,14 @@ export default function MainContent({
             </Text>
           </div>
 
-          <div ref={dateFieldRef} className="relative w-full max-w-56 shrink-0">
-            <div className="relative">
+          <div ref={dateFieldRef} className="relative shrink-0">
+            <div className="relative w-56">
               <InputText
                 id="agenda-date"
                 icon={CalendarBlankIcon}
                 readOnly
                 value={formatDateDisplay(selectedDate)}
                 onClick={() => setIsCalendarOpen((open) => !open)}
-                onFocus={() => setIsCalendarOpen(true)}
                 className="cursor-pointer pr-9"
                 aria-expanded={isCalendarOpen}
                 aria-haspopup="dialog"
@@ -118,7 +117,7 @@ export default function MainContent({
               <Calendar
                 value={selectedDate}
                 onChange={handleDateChange}
-                className="absolute top-full right-0 z-10 mt-2 shadow-lg"
+                className="absolute top-full right-0 z-10 mt-2 w-max shadow-lg"
               />
             )}
           </div>

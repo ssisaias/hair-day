@@ -22,19 +22,19 @@ const MONTHS = [
 ] as const;
 
 export const calendarVariants = cva(
-  "w-fit rounded-lg bg-gray-700 p-4 text-gray-100",
+  "w-max rounded-lg bg-gray-700 p-4 text-gray-100",
 );
 
 export const calendarDayVariants = cva(
   `
-    relative flex size-8 items-center justify-center
-    rounded-sm transition cursor-pointer
+    relative flex size-8 shrink-0 items-center justify-center
+    rounded-sm border border-solid transition cursor-pointer
   `,
   {
     variants: {
       selected: {
-        true: "border border-solid border-yellow-base",
-        false: "border border-transparent hover:border-gray-400",
+        true: "border-yellow-base",
+        false: "border-transparent hover:border-gray-400",
       },
       outside: {
         true: "text-gray-500",
@@ -132,7 +132,7 @@ export default function Calendar({
         </button>
       </div>
 
-      <div className="mb-1 grid grid-cols-7 place-items-center gap-1">
+      <div className="mb-1 grid grid-cols-[repeat(7,2rem)] place-items-center gap-2">
         {WEEKDAYS.map((weekday, index) => (
           <Text
             key={`${weekday}-${index}`}
@@ -144,7 +144,7 @@ export default function Calendar({
         ))}
       </div>
 
-      <div className="grid grid-cols-7 place-items-center gap-1">
+      <div className="grid grid-cols-[repeat(7,2rem)] place-items-center gap-2">
         {days.map((date) => {
           const outside = date.getMonth() !== month;
           const selected = value ? isSameDay(date, value) : false;
